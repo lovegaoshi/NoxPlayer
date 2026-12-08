@@ -3266,17 +3266,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@welldone-software/why-did-you-render@npm:^10.0.1":
-  version: 10.0.1
-  resolution: "@welldone-software/why-did-you-render@npm:10.0.1"
-  dependencies:
-    lodash: "npm:^4"
-  peerDependencies:
-    react: ^19
-  checksum: 10c0/30080a8f471d7fb29f0b82ccbf5894e760df0bf6169b716deb2b26723dfa72f6635db9326cf8abaa392391a8fab3baa4972057153eb548778440b233a66d5253
-  languageName: node
-  linkType: hard
-
 "@yarnpkg/lockfile@npm:^1.1.0":
   version: 1.1.0
   resolution: "@yarnpkg/lockfile@npm:1.1.0"
@@ -7624,10 +7613,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4":
-  version: 4.17.21
-  resolution: "lodash@npm:4.17.21"
-  checksum: 10c0/d8cbea072bb08655bb4c989da418994b073a608dffa608b09ac04b43a791b12aeae7cd7ad919aa4c925f33b48490b5cfe6c1f71d827956071dae2e7bb3a6b74c
+"lodash@npm:^4.18.1":
+  version: 4.18.1
+  resolution: "lodash@npm:4.18.1"
+  checksum: 10c0/757228fc68805c59789e82185135cf85f05d0b2d3d54631d680ca79ec21944ec8314d4533639a14b8bcfbd97a517e78960933041a5af17ecb693ec6eecb99a27
   languageName: node
   linkType: hard
 
@@ -8075,7 +8064,6 @@ __metadata:
     "@typescript-eslint/eslint-plugin": "npm:^8.73.0"
     "@typescript-eslint/parser": "npm:^8.73.0"
     "@vitejs/plugin-react": "npm:^4.5.2"
-    "@welldone-software/why-did-you-render": "npm:^10.0.1"
     axios: "npm:^1.21.1"
     base-64: "npm:^1.0.0"
     base64-js: "npm:^1.5.1"
@@ -8109,6 +8097,7 @@ __metadata:
     he: "npm:^2.0.0"
     i18next: "npm:^27.1.5"
     libmuse: "https://github.com/lovegaoshi/muse.git#commit=942f16bde7ba44ad1d0452ce838a96b17fe95aff"
+    lodash: "npm:^4.18.1"
     material-ui-confirm: "npm:^4.0.0"
     md5: "npm:^2.3.0"
     mini-css-extract-plugin: "npm:^2.10.2"

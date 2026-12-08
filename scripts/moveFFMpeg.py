@@ -8,9 +8,10 @@ if __name__ == '__main__':
     parser.add_argument('--prod', action='store_true', default=False)
     args = parser.parse_args()
     if args.prod:
-        shutil.copy('node_modules/@ffmpeg/core/dist/umd/ffmpeg-core.js',
+        # HACK: ESM and UMD seems to both work, prefers ESM
+        shutil.copy('node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.js',
                     'build/js/ffmpeg-core.js')
-        shutil.copy('node_modules/@ffmpeg/core/dist/umd/ffmpeg-core.wasm',
+        shutil.copy('node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.wasm',
                     'build/js/ffmpeg-core.wasm')
         sys.exit()
     if args.build:

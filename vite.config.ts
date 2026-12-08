@@ -62,12 +62,43 @@ export default defineConfig(({ mode }) => {
   // Preserve the legacy DEV flag used by wdyr.ts (process.env.DEV === 'dev').
   if (mode === 'development') processEnv.DEV = 'dev';
 
+  // Some bundled deps (pglite/emscripten, node polyfills) access `process`
+  // as a global (e.g. process.cwd(), process.exitCode). Vite's `define`
+  // only replaces static `process.env.*` tokens, so provide a runtime shim.
+  const processShim =
+    `var __noxProcess=globalThis.process=globalThis.process||{};` +
+    `__noxProcess.env=Object.assign(__noxProcess.env||{},${JSON.stringify(processEnv)});` +
+    `if(typeof __noxProcess.cwd!=='function')__noxProcess.cwd=function(){return '/'};` +
+    `if(typeof __noxProcess.version!=='string')__noxProcess.version='';` +
+    `if(typeof __noxProcess.platform!=='string')__noxProcess.platform='browser';` +
+    `if(__noxProcess.browser===undefined)__noxProcess.browser=true;` +
+    `if(typeof __noxProcess.nextTick!=='function')__noxProcess.nextTick=function(cb){var a=[].slice.call(arguments,1);Promise.resolve().then(function(){cb.apply(null,a)})};`
+
   // BUILD_TARGET selects which entry to build.
   // - "pages" (default): popup + sandbox pages (ESM, code-split OK)
   // - "serviceworker": background service worker (single file, no chunks)
   // - "contentscript": content script (single file, no chunks)
   // This avoids shared chunks that would break MV3 scripts.
   const target = process.env.BUILD_TARGET || 'pages';
+
+  const processShimPlugin = {
+    name: 'process-shim',
+    // Dev server only: extension pages disallow inline scripts by CSP.
+    transformIndexHtml(_html: string, ctx: { server?: unknown }) {
+      if (!ctx?.server) return;
+      return [
+        {
+          tag: 'script',
+          children: processShim,
+          injectTo: 'head-prepend' as const,
+        },
+      ];
+    },
+    // Build: prepend to every chunk so process exists before module init.
+    renderChunk(code: string) {
+      return { code: processShim + '\n' + code, map: null };
+    },
+  };
 
   const base = {
     base: './',
@@ -92,6 +123,7 @@ export default defineConfig(({ mode }) => {
         },
       },
       react(),
+      processShimPlugin,
     ],
     resolve: sharedResolve,
     define: {
