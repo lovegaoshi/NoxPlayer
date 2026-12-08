@@ -2567,6 +2567,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@playwright/test@npm:^1.65.2":
+  version: 1.65.2
+  resolution: "@playwright/test@npm:1.65.2"
+  dependencies:
+    playwright: "npm:1.65.2"
+  bin:
+    playwright: cli.js
+  checksum: 10c0/2f81480327d251b20bc25c5cf2893cc7811f8247fbfde1c72ab5c4ae8ac18a206131c125563ca84dbd6eb363f11ea6cf0e199740d62b776ceee66f2c93c01676
+  languageName: node
+  linkType: hard
+
 "@popperjs/core@npm:^2.11.8":
   version: 2.11.8
   resolution: "@popperjs/core@npm:2.11.8"
@@ -8050,6 +8061,7 @@ __metadata:
     "@mui/lab": "npm:9.0.0-beta.10"
     "@mui/material": "npm:^9.5.0"
     "@mui/styles": "npm:6.5.0"
+    "@playwright/test": "npm:^1.65.2"
     "@tsconfig/react-native": "file:./mocks/tsconfig-react-native"
     "@types/base-64": "npm:^1.0.2"
     "@types/chrome": "npm:^0.3.7"
@@ -8538,6 +8550,26 @@ __metadata:
   version: 4.0.7
   resolution: "picomatch@npm:4.0.7"
   checksum: 10c0/beb6ae02c43ae44e84883b90830196d9046b1726ead292adcf7f57945e0bb0d992d68563d87e03b484b6f3c9a5c6defda7523477f047d7f0e663f126cc01787f
+  languageName: node
+  linkType: hard
+
+"playwright-core@npm:1.65.2":
+  version: 1.65.2
+  resolution: "playwright-core@npm:1.65.2"
+  bin:
+    playwright-core: cli.js
+  checksum: 10c0/046623f10fcc617d85c363e0d5279bac2dba6929fe168c9ef468ca9a19acded9bb9dcb3281750820446ca2c247d89bcb224e2e6fc522187079d177e0ecf94fef
+  languageName: node
+  linkType: hard
+
+"playwright@npm:1.65.2":
+  version: 1.65.2
+  resolution: "playwright@npm:1.65.2"
+  dependencies:
+    playwright-core: "npm:1.65.2"
+  bin:
+    playwright: cli.js
+  checksum: 10c0/ba310775eafdc811a7c9c86c30eb058b3b062d6748618ebcef195d84ceb74dd7e4816f7162b7b61a06467d185f8d3ee144895fc9f28e30104c671d0b996954f4
   languageName: node
   linkType: hard
 

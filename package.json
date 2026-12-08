@@ -20,12 +20,16 @@
     "lint": "yarn compile; yarn ci:lint; yarn ci:format",
     "build:pages": "BUILD_TARGET=pages vite build --mode development",
     "build:sw": "BUILD_TARGET=serviceworker vite build --mode development",
-    "build:cs": "BUILD_TARGET=contentscript vite build --mode development"
+    "build:cs": "BUILD_TARGET=contentscript vite build --mode development",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:install": "playwright install chromium"
   },
   "devDependencies": {
     "@bufbuild/buf": "^1.75.0",
     "@bufbuild/protoc-gen-es": "^2.17.0",
     "@connectrpc/protoc-gen-connect-es": "^1.7.0",
+    "@playwright/test": "^1.65.2",
     "@tsconfig/react-native": "file:./mocks/tsconfig-react-native",
     "@types/base-64": "^1.0.2",
     "@types/chrome": "^0.3.7",

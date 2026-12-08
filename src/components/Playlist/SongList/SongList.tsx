@@ -89,6 +89,7 @@ export default function Fav({ playlist, playlistPaginated }: Props) {
       <TableContainer
         className={className}
         id='FavTable'
+        data-testid='song-list'
         component={Paper}
         sx={{ maxHeight: 'calc(100% - 65px)' }}
         style={{

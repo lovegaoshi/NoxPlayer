@@ -79,6 +79,8 @@ export default function Search({ setSearchInputVal }: Props) {
       <Tooltip title='搜索'>
         <IconButton
           size='large'
+          aria-label='搜索'
+          data-testid='playlist-search-button'
           onClick={() => {
             searchBili(searchValue);
             setSearchInputVal(searchValue);
@@ -116,6 +118,9 @@ export default function Search({ setSearchInputVal }: Props) {
           value={searchValue}
           type='search'
           sx={{ width: '55%' }}
+          slotProps={{
+            htmlInput: { 'data-testid': 'playlist-search-input' },
+          }}
         />
         {progressBar()}
       </Box>

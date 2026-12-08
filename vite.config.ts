@@ -39,9 +39,11 @@ const sharedResolve = {
     util: 'util/',
     crypto: 'crypto-browserify',
     buffer: 'buffer/',
-    stream: 'stream-browserify',
+    // Keep the longer subpath aliases before `stream`; Vite's alias matching
+    // also matches `<key>/...`, so `stream` would otherwise swallow these.
     'stream/promises': r('mocks/stream-promises.js'),
     'stream-browserify/promises': r('mocks/stream-promises.js'),
+    stream: 'stream-browserify',
     'fs/promises': r('mocks/fs-promises.js'),
     'node:fs/promises': r('mocks/fs-promises.js'),
     'node:fs': r('mocks/fs.js'),
@@ -126,6 +128,12 @@ export default defineConfig(({ mode }) => {
       processShimPlugin,
     ],
     resolve: sharedResolve,
+    // PGlite resolves its wasm/data bundles relative to import.meta.url. Vite's
+    // dependency pre-bundling rewrites that URL into /node_modules/.vite/deps,
+    // where the bundles are not served, so keep PGlite unbundled in dev.
+    optimizeDeps: {
+      exclude: ['@electric-sql/pglite'],
+    },
     define: {
       global: 'globalThis',
       'process.env': JSON.stringify(processEnv),

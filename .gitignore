@@ -9,6 +9,12 @@ build
 dist
 .rpt2_cache
 
+# playwright
+playwright-report
+test-results
+blob-report
+.playwright
+
 # misc
 .yarn
 .DS_Store
