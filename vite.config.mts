@@ -2,7 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 
-import { traceImportsPlugin } from './scripts/vite-plugin-trace-imports';
+import { traceImportsPlugin } from './scripts/vite-plugin-trace-imports.mts';
 
 const r = (...segments: string[]) => path.resolve(import.meta.dirname, ...segments);
 
@@ -156,17 +156,9 @@ export default defineConfig(({ mode }) => {
       'process.env': JSON.stringify(processEnv),
     },
     // The azusa-player-mobile submodule has a tsconfig that extends a package
-    // not installed in this repo; provide tsconfigRaw so esbuild doesn't try to
-    // resolve that extends chain.
-    esbuild: {
-      tsconfigRaw: {
-        compilerOptions: {
-          jsx: 'automatic',
-          target: 'ESNext',
-          useDefineForClassFields: true,
-        },
-      },
-    },
+    // not installed in this repo. Point the transform at the root tsconfig so
+    // Oxc doesn't try to resolve that extends chain.
+    tsconfig: r('tsconfig.json'),
     publicDir: target === 'pages' ? 'public' : false,
   } as const;
 
@@ -184,9 +176,9 @@ export default defineConfig(({ mode }) => {
           name: 'ServiceWorker',
           fileName: () => 'serviceWorker.js',
         },
-        rollupOptions: {
+        rolldownOptions: {
           output: {
-            inlineDynamicImports: true,
+            codeSplitting: false,
           },
         },
       },
@@ -207,9 +199,9 @@ export default defineConfig(({ mode }) => {
           name: 'ContentScript',
           fileName: () => 'js/contentscript.js',
         },
-        rollupOptions: {
+        rolldownOptions: {
           output: {
-            inlineDynamicImports: true,
+            codeSplitting: false,
           },
         },
       },
@@ -224,7 +216,7 @@ export default defineConfig(({ mode }) => {
       emptyOutDir: true,
       sourcemap: mode !== 'production',
       target: ['chrome112'],
-      rollupOptions: {
+      rolldownOptions: {
         input: {
           popup: r('popup.html'),
           sandbox: r('sandbox.html'),
