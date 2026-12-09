@@ -1,3 +1,6 @@
+import parser from 'react-native-lyric/src/util/parser/parser';
+import { toAmllLyricLines }  from 'react-native-lyric/src/util/parser/parse2TTML';
+
 import useLyric from '@APM/hooks/useLyric';
 import { LrcSource } from '@APM/enums/LyricFetch';
 

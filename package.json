@@ -70,6 +70,8 @@
     "not dead"
   ],
   "dependencies": {
+    "@applemusic-like-lyrics/core": "^0.7.2",
+    "@applemusic-like-lyrics/react": "^0.7.2",
     "@connectrpc/connect": "^2.3.2",
     "@connectrpc/connect-web": "^2.3.2",
     "@electric-sql/pglite": "0.4.6",
@@ -86,6 +88,13 @@
     "@mui/lab": "9.0.0-beta.11",
     "@mui/material": "^9.6.0",
     "@mui/styles": "6.5.0",
+    "@pixi/app": "^7.4.3",
+    "@pixi/core": "^7.4.3",
+    "@pixi/display": "^7.4.3",
+    "@pixi/filter-blur": "^7.4.3",
+    "@pixi/filter-bulge-pinch": "^5.1.1",
+    "@pixi/filter-color-matrix": "^7.4.3",
+    "@pixi/sprite": "^7.4.3",
     "axios": "^1.22.0",
     "base-64": "^1.0.0",
     "base64-js": "^1.5.1",
@@ -105,6 +114,8 @@
     "fs": "^0.0.1-security",
     "he": "^2.0.0",
     "i18next": "^27.2.11",
+    "jss": "^10.10.0",
+    "jss-preset-default": "^10.10.0",
     "libmuse": "https://github.com/lovegaoshi/muse.git#commit=942f16bde7ba44ad1d0452ce838a96b17fe95aff",
     "lodash": "^4.18.1",
     "material-ui-confirm": "^4.0.0",
@@ -122,6 +133,7 @@
     "react-i18next": "^18.0.3",
     "react-jinke-music-player": "https://github.com/lovegaoshi/react-music-player.git#commit=72760b44dc66f46b62152636169bec898ded0c1f",
     "react-lrc": "^3.2.2",
+    "react-native-lyric": "https://github.com/lovegaoshi/react-native-lyric.git#commit=9e717f0d5555db98a0954de746a3619f7571f6dd",
     "react-swipeable": "^7.0.2",
     "react-window": "^2.5.5",
     "sass": "^1.109.0",
@@ -135,5 +147,5 @@
     "react": "19.1.1",
     "react-dom": "19.1.1"
   },
-  "packageManager": "yarn@4.7.0"
+  "packageManager": "yarn@4.19.0"
 }
