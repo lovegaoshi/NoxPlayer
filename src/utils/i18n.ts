@@ -16,7 +16,6 @@ export const resources = {
 
 i18n.use(initReactI18next).init({
   resources,
-  compatibilityJSON: 'v4',
   lng: 'zh_CN_#Hans',
   fallbackLng: 'en',
   interpolation: {
