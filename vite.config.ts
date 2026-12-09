@@ -2,6 +2,8 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 
+import { traceImportsPlugin } from './scripts/vite-plugin-trace-imports';
+
 const r = (...segments: string[]) => path.resolve(import.meta.dirname, ...segments);
 
 // These packages are React Native / Node-only deps pulled in by the shared
@@ -81,6 +83,20 @@ export default defineConfig(({ mode }) => {
   // This avoids shared chunks that would break MV3 scripts.
   const target = process.env.BUILD_TARGET || 'pages';
 
+  // Import tracing is on for development builds by default. It prints the
+  // ancestor chain that pulled a module (RNUtils by default) into the graph,
+  // plus every import that module requests (including unresolved ones).
+  //   TRACE_IMPORTS=0            disable
+  //   TRACE_IMPORTS=1            enable outside development mode
+  //   TRACE_IMPORT_PATTERN=foo   trace a different module (RegExp source)
+  //   TRACE_IMPORT_VERBOSE=1     also print every resolved edge
+  const traceImports =
+    process.env.TRACE_IMPORTS === '1' ||
+    (process.env.TRACE_IMPORTS !== '0' && mode === 'development');
+  const traceImportPattern = process.env.TRACE_IMPORT_PATTERN
+    ? new RegExp(process.env.TRACE_IMPORT_PATTERN)
+    : undefined;
+
   const processShimPlugin = {
     name: 'process-shim',
     // Dev server only: extension pages disallow inline scripts by CSP.
@@ -103,6 +119,15 @@ export default defineConfig(({ mode }) => {
   const base = {
     base: './',
     plugins: [
+      ...(traceImports
+        ? [
+            traceImportsPlugin({
+              root: import.meta.dirname,
+              pattern: traceImportPattern,
+              aliases: sharedResolve.alias,
+            }),
+          ]
+        : []),
       {
         name: 'node-shims',
         enforce: 'pre',
