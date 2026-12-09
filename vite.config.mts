@@ -161,7 +161,13 @@ export default defineConfig(({ mode }) => {
           if (id === 'node:zlib' || id === 'zlib') return r('mocks/zlib.js');
           if (id === 'node:module' || id === 'module') return r('mocks/module.js');
           if (id === 'events' || id === 'node:events') return r('mocks/events.js');
-          if (id === 'stream' || id === 'node:stream') return 'stream-browserify';
+          // NOTE: return an absolute path, not the bare specifier: Rolldown's
+          // build treats a bare string returned from resolveId as a literal
+          // file path ("Could not load stream-browserify"), while the dev
+          // server happens to resolve it via the browser resolver.
+          if (id === 'stream' || id === 'node:stream') {
+            return r('node_modules/stream-browserify/index.js');
+          }
         },
       },
       react(),
