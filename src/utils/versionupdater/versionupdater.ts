@@ -3,9 +3,7 @@ import update1118 from './1.1.1.8';
 import update3000 from './3.0.0.0';
 import update4000 from './4.0.0.0';
 
-const getVersion = () => {
-  return chrome.runtime.getManifest().version;
-};
+const getVersion = () => chrome.runtime.getManifest().version;
 
 type Version = [number, number, number, number];
 

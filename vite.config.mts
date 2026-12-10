@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
+import fs from 'node:fs';
 
 import { traceImportsPlugin } from './scripts/vite-plugin-trace-imports.mts';
 
@@ -41,9 +42,13 @@ const sharedResolve = {
     util: 'util/',
     crypto: 'crypto-browserify',
     buffer: 'buffer/',
-    stream: 'stream-browserify',
+    // NOTE: do NOT alias bare `stream` -> `stream-browserify` here; Vite's
+    // alias plugin does prefix matching and rewrites `stream/promises` into
+    // `stream-browserify/promises` (a non-existent bare specifier). Handle
+    // stream via the node-shims plugin instead.
     'stream/promises': r('mocks/stream-promises.js'),
     'stream-browserify/promises': r('mocks/stream-promises.js'),
+    'node:stream/promises': r('mocks/stream-promises.js'),
     'fs/promises': r('mocks/fs-promises.js'),
     'node:fs/promises': r('mocks/fs-promises.js'),
     'node:fs': r('mocks/fs.js'),
@@ -97,6 +102,18 @@ export default defineConfig(({ mode }) => {
     ? new RegExp(process.env.TRACE_IMPORT_PATTERN)
     : undefined;
 
+  // In-memory chrome.* mock for `yarn start` in a plain browser tab. Inlined
+  // into <head> on the dev server only (extension pages disallow inline
+  // scripts by CSP, and production builds run where real `chrome` exists).
+  // It must run before any application module evaluates, since several
+  // modules call chrome.* at import time (Storage.ts, GiteeAuth.ts, ...).
+  const manifestVersion =
+    JSON.parse(fs.readFileSync(r('public/manifest.json'), 'utf8')).version ??
+    '0.0.0.0';
+  const chromeMockCode = fs
+    .readFileSync(r('mocks/chrome.js'), 'utf8')
+    .replaceAll('__NOX_MANIFEST_VERSION__', String(manifestVersion));
+
   const processShimPlugin = {
     name: 'process-shim',
     // Dev server only: extension pages disallow inline scripts by CSP.
@@ -105,7 +122,7 @@ export default defineConfig(({ mode }) => {
       return [
         {
           tag: 'script',
-          children: processShim,
+          children: chromeMockCode + '\n' + processShim,
           injectTo: 'head-prepend' as const,
         },
       ];
@@ -144,7 +161,13 @@ export default defineConfig(({ mode }) => {
           if (id === 'node:zlib' || id === 'zlib') return r('mocks/zlib.js');
           if (id === 'node:module' || id === 'module') return r('mocks/module.js');
           if (id === 'events' || id === 'node:events') return r('mocks/events.js');
-          if (id === 'stream' || id === 'node:stream') return 'stream-browserify';
+          // NOTE: return an absolute path, not the bare specifier: Rolldown's
+          // build treats a bare string returned from resolveId as a literal
+          // file path ("Could not load stream-browserify"), while the dev
+          // server happens to resolve it via the browser resolver.
+          if (id === 'stream' || id === 'node:stream') {
+            return r('node_modules/stream-browserify/index.js');
+          }
         },
       },
       react(),
