@@ -8,7 +8,8 @@ import { LrcSource } from '@APM/enums/LyricFetch';
 // TODO: make a proper cache
 const cachedLrc = new Map<
   string,
-  { lyricDetail: NoxMedia.LyricDetail; lrc: string }>;
+  { lyricDetail: NoxMedia.LyricDetail; lrc: string }
+>();
 
 export default (currSong?: NoxMedia.Song) => {
   const usedLyric = useLyric(currSong, (t) => toAmllLyricLines(parser(t)));
@@ -17,7 +18,7 @@ export default (currSong?: NoxMedia.Song) => {
       LrcSource.Kugou,
       LrcSource.QQ,
       LrcSource.BiliBili,
-      LrcSource.LrcLib
+      LrcSource.LrcLib,
     ]);
 
   const getLrcFromLocal = async (song?: NoxMedia.Song) => {
@@ -58,7 +59,7 @@ export default (currSong?: NoxMedia.Song) => {
         lyric: '',
         source: resolvedLrc.source,
       };
-      cachedLrc.set(song.id, {lyricDetail, lrc});
+      cachedLrc.set(song.id, { lyricDetail, lrc });
       usedLyric.setLyricMapping(lyricDetail);
     }
   };

@@ -49,6 +49,7 @@ export default function NumberField({
               // instead of forcing input backgroundcolor on theme overrides
               backgroundColor:
                 theme.components?.MuiTextField?.styleOverrides?.root
+                  // prettier-ignore 
                   // @ts-expect-error
                   ?.backgroundColor,
             };

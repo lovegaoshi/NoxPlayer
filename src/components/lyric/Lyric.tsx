@@ -70,10 +70,6 @@ export default function Lyric(props: Props) {
     }
   }, [debouncedSongTitle]);
 
-  const onLrcOffsetChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => usedLyric.onLrcOffsetChange(Number(e.target.value));
-
   const className = ScrollBar().root;
 
   return (
