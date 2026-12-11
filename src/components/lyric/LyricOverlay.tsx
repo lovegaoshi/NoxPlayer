@@ -4,6 +4,7 @@ import IconButton from '@mui/material/IconButton';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import Slide from '@mui/material/Slide';
 import { TransitionProps } from '@mui/material/transitions';
+import { ReactJkMusicPlayerInstance } from 'react-jinke-music-player';
 
 import Lyric from './Lyric';
 
@@ -18,11 +19,13 @@ const myTransition = React.forwardRef(function Transition(
 
 interface Props {
   currentAudio?: NoxMediaChrome.RJKMAudio;
+  currentAudioInst?: ReactJkMusicPlayerInstance;
   showLyric: boolean;
   closeLyric?: () => void;
 }
 export default function LyricOverlay({
   currentAudio,
+  currentAudioInst,
   showLyric,
   closeLyric = () => {},
 }: Props) {
@@ -60,7 +63,10 @@ export default function LyricOverlay({
           >
             <KeyboardArrowDownIcon />
           </IconButton>
-          <Lyric currentAudio={currentAudio} />
+          <Lyric
+            currentAudio={currentAudio}
+            currentAudioInst={currentAudioInst}
+          />
         </div>
       </Dialog>
     </div>

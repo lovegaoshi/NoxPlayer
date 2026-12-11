@@ -10,28 +10,23 @@ import { getName } from '@APM/utils/re';
 import { useDebouncedValue } from '@APM/hooks';
 import useApp from '@stores/useApp';
 import useLyric from '@hooks/useLyric';
+import { ReactJkMusicPlayerInstance } from 'react-jinke-music-player';
+
 import LyricSearchBar from './LyricSearchBar';
 
 interface Props {
   currentAudio?: NoxMediaChrome.RJKMAudio;
-}
-
-interface LineRenderer {
-  line: {
-    startMillisecond: number;
-    content: string;
-  };
-  index: number;
-  active: boolean;
+  currentAudioInst?: ReactJkMusicPlayerInstance;
 }
 
 interface LrcViewProps {
   lyricOffset: number;
   lrc: any;
   className: string;
+  currentAudioInst?: ReactJkMusicPlayerInstance;
 }
 
-function LrcView({ lyricOffset, lrc, className }: LrcViewProps) {
+function LrcView({ lyricOffset, lrc, currentAudioInst }: LrcViewProps) {
   const currentProgress = useApp((state) => state.currentProgress);
   const { colorTheme } = useApp((state) => state.playerStyle);
 
@@ -46,6 +41,10 @@ function LrcView({ lyricOffset, lrc, className }: LrcViewProps) {
         lyricLines={lrc}
         currentTime={currentProgress * 1000 + +lyricOffset}
         style={{ height: '100%' }}
+        onLyricLineClick={(e) => {
+          if (!currentAudioInst) return;
+          currentAudioInst.currentTime = e.line.getLine().startTime / 1000;
+        }}
       />
     </div>
   );
@@ -56,7 +55,7 @@ export default function Lyric(props: Props) {
   const [songTitle, setSongTitle] = useState('');
   const debouncedSongTitle = useDebouncedValue(songTitle, 1000);
 
-  const { currentAudio } = props;
+  const { currentAudio, currentAudioInst } = props;
   const audioName = currentAudio ? getName(currentAudio) : '';
   const usedLyric = useLyric(currentAudio);
 
@@ -127,6 +126,7 @@ export default function Lyric(props: Props) {
           className={className}
           lrc={usedLyric.parsedLrc}
           lyricOffset={usedLyric.currentTimeOffset}
+          currentAudioInst={currentAudioInst}
         />
       </Grid>
     </Grid>

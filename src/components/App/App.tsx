@@ -85,6 +85,7 @@ export default function Player({ playlist, lastPlayDuration }: Props) {
       <LyricOverlay
         showLyric={showLyric}
         currentAudio={currentAudio}
+        currentAudioInst={currentAudioInst}
         closeLyric={() => setShowLyric(false)}
       />
       {params && (

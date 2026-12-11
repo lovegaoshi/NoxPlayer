@@ -14,8 +14,10 @@ export default (currSong?: NoxMedia.Song) => {
   const usedLyric = useLyric(currSong, (t) => toAmllLyricLines(parser(t)));
   const fetchAndSetLyricOptions = (adhocTitle = currSong?.name) =>
     usedLyric.fetchAndSetLyricOptions(adhocTitle, [
+      LrcSource.Kugou,
       LrcSource.QQ,
       LrcSource.BiliBili,
+      LrcSource.LrcLib
     ]);
 
   const getLrcFromLocal = async (song?: NoxMedia.Song) => {
