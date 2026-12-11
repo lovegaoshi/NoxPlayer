@@ -5,7 +5,11 @@ import { useConfirm } from 'material-ui-confirm';
 
 import { clearStorage } from '@utils/ChromeStorageAPI';
 
-export default function PlayerResetButton() {
+interface Props {
+  color?: 'error';
+}
+
+export default function PlayerResetButton({ color }: Props) {
   const confirm = useConfirm();
 
   const onClick = () => {
@@ -20,7 +24,7 @@ export default function PlayerResetButton() {
   };
 
   return (
-    <Button startIcon={<ReplayIcon />} onClick={onClick}>
+    <Button startIcon={<ReplayIcon />} onClick={onClick} color={color}>
       重置播放器
     </Button>
   );

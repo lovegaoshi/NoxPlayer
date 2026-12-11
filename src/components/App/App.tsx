@@ -8,6 +8,7 @@ import usePlayback from '@hooks/usePlayback';
 import useApp from '@stores/useApp';
 import usePlaybackCount from '@hooks/usePlaybackCount';
 import { FavList } from '../Playlists/Player';
+import SettingsScreen from '../setting/SettingsScreen';
 import LyricOverlay from '../lyric/LyricOverlay';
 import Options from './Enum';
 
@@ -43,6 +44,7 @@ export default function Player({ playlist, lastPlayDuration }: Props) {
   const { appTitle, desktopTheme } = useApp((state) => state.playerStyle);
   const setRJKMref = useApp((state) => state.setRJKMref);
   const RJKMref = useApp((state) => state.RJKMref);
+  const showSettings = useApp((state) => state.showSettings);
   const [initialized, setInitialized] = React.useState(false);
 
   useHotkeys('space', () => {
@@ -81,7 +83,7 @@ export default function Player({ playlist, lastPlayDuration }: Props) {
 
   return (
     <React.Fragment>
-      <FavList />
+      {showSettings ? <SettingsScreen /> : <FavList />}
       <LyricOverlay
         showLyric={showLyric}
         currentAudio={currentAudio}

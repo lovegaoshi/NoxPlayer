@@ -1,35 +1,22 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
 import SettingsIcon from '@mui/icons-material/Settings';
 import { SxProps } from '@mui/material';
 
-import { useNoxSetting } from '@APM/stores/useApp';
-import SettingsDialog from './PlayerSettingsDialog';
+import useApp from '@stores/useApp';
 
 interface Props {
   sx: SxProps;
 }
 export default function PlayerSettingsButton({ sx }: Props) {
-  const playerSetting = useNoxSetting((state) => state.playerSetting);
-  const setPlayerSetting = useNoxSetting((state) => state.setPlayerSetting);
-  const [openSettingsDialog, setOpenSettingsDialog] = useState(false);
+  const setShowSettings = useApp((state) => state.setShowSettings);
 
   return (
-    <React.Fragment>
-      <Tooltip title='播放器设置'>
-        <IconButton size='large' onClick={() => setOpenSettingsDialog(true)}>
-          <SettingsIcon sx={sx} />
-        </IconButton>
-      </Tooltip>
-      <SettingsDialog
-        openState={openSettingsDialog}
-        onClose={(settings: NoxStorage.PlayerSettingDict) => {
-          if (settings) setPlayerSetting(settings);
-          setOpenSettingsDialog(false);
-        }}
-        settings={playerSetting}
-      />
-    </React.Fragment>
+    <Tooltip title='播放器设置'>
+      <IconButton size='large' onClick={() => setShowSettings(true)}>
+        <SettingsIcon sx={sx} />
+      </IconButton>
+    </Tooltip>
   );
 }

@@ -25,6 +25,8 @@ interface NoxApp {
   setparams: (a: any) => void;
   showLyric: boolean;
   setShowLyric: (a: boolean) => void;
+  showSettings: boolean;
+  setShowSettings: (a: boolean) => void;
 
   playerStyle: Skin;
   setPlayerStyle: (v: string) => void;
@@ -51,6 +53,8 @@ export default create<NoxApp>((set) => {
     setparams: (a) => set({ params: a }),
     showLyric: false,
     setShowLyric: (a) => set({ showLyric: a }),
+    showSettings: false,
+    setShowSettings: (a) => set({ showSettings: a }),
     playerStyle: skins(),
     setPlayerStyle,
     initialize: (v) => {

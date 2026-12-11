@@ -12,7 +12,7 @@ const readFile = (f: ArrayBuffer) => {
   saveCustomSkin(json);
 };
 
-export default function PlayerResetButton() {
+export default function CustomSkinButton() {
   const onClick = () => {
     uploadLocalFile(readFile);
   };
