@@ -82,14 +82,12 @@ export default function Player({ playlist, lastPlayDuration }: Props) {
   return (
     <React.Fragment>
       <FavList />
-      {currentAudio?.id && (
-        <LyricOverlay
-          showLyric={showLyric}
-          currentAudio={currentAudio}
-          closeLyric={() => setShowLyric(false)}
-        />
-      )}
-
+      <LyricOverlay
+        showLyric={showLyric}
+        currentAudio={currentAudio}
+        currentAudioInst={currentAudioInst}
+        closeLyric={() => setShowLyric(false)}
+      />
       {params && (
         <ReactJkMusicPlayer
           {...params}

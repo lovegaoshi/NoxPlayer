@@ -113,6 +113,10 @@ export default [
           jsx: 'never',
           tsx: 'never',
           ts: 'never',
+          // css imports (e.g. @applemusic-like-lyrics/core/style.css) must
+          // keep their extension; without this the rule strips it and the
+          // resolver throws on the unexported subpath.
+          css: 'always',
         },
       ],
       'no-use-before-define': 'off',
@@ -144,7 +148,12 @@ export default [
       'react/no-array-index-key': 'off',
       'react/jsx-props-no-spreading': 'off',
       'no-unused-vars': 'off',
-      '@typescript-eslint/no-unused-vars': ['error'],
+      // `_`-prefixed args are intentionally unused (e.g. dummy props in
+      // NumberField's SSRInitialFilled).
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_' },
+      ],
       'no-shadow': 'off',
       '@typescript-eslint/no-shadow': ['error'],
     },

@@ -3,7 +3,7 @@ import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 
 interface Props {
-  currentAudio: NoxMedia.Song;
+  currentAudio?: NoxMedia.Song;
   usedLyric: any;
 }
 

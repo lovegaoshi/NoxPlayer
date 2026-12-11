@@ -66,8 +66,7 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background-color: #ffffff80;
-  backdrop-filter: blur(35px);
+  backdrop-filter: blur(35px) brightness(0.4);
 }
 
 @-webkit-keyframes fill {
