@@ -1,8 +1,11 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { Lrc } from 'react-lrc';
+import React, { useEffect, useState, CSSProperties } from 'react';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
+import { LyricPlayer } from '@applemusic-like-lyrics/react';
+// @ts-expect-error
+import '@applemusic-like-lyrics/core/style.css';
 
+import NumberField from '@components/commonUI/NumberField';
 import { getName } from '@APM/utils/re';
 import { useDebouncedValue } from '@APM/hooks';
 import useApp from '@stores/useApp';
@@ -10,7 +13,7 @@ import useLyric from '@hooks/useLyric';
 import LyricSearchBar from './LyricSearchBar';
 
 interface Props {
-  currentAudio: NoxMediaChrome.RJKMAudio;
+  currentAudio?: NoxMediaChrome.RJKMAudio;
 }
 
 interface LineRenderer {
@@ -24,7 +27,7 @@ interface LineRenderer {
 
 interface LrcViewProps {
   lyricOffset: number;
-  lrc: string;
+  lrc: any;
   className: string;
 }
 
@@ -32,36 +35,19 @@ function LrcView({ lyricOffset, lrc, className }: LrcViewProps) {
   const currentProgress = useApp((state) => state.currentProgress);
   const { colorTheme } = useApp((state) => state.playerStyle);
 
-  const lineRenderer = useCallback(
-    ({ line: { content }, active }: LineRenderer) => {
-      return (
-        <div
-          style={{
-            textAlign: 'center',
-            color: active
-              ? colorTheme.lyricActiveColor
-              : colorTheme.lyricInactiveColor,
-            padding: '6px 12px',
-            fontSize: active ? '18px' : '15px',
-            fontFamily: "Georgia,'Microsoft YaHei',simsun,serif",
-          }}
-        >
-          {content}
-        </div>
-      );
-    },
-    [],
-  );
-
   return (
-    <Lrc
-      className={className}
-      style={mStyles.lrc}
-      lrc={lrc}
-      lineRenderer={lineRenderer}
-      currentMillisecond={+currentProgress * 1000 + +lyricOffset} // Add offset value to adapt lrc time
-      recoverAutoScrollInterval={5000}
-    />
+    <div
+      className='amll-lyric-player'
+      style={
+        { '--amll-lp-color': colorTheme.lyricActiveColor } as CSSProperties
+      }
+    >
+      <LyricPlayer
+        lyricLines={lrc}
+        currentTime={currentProgress * 1000 + +lyricOffset}
+        style={{ height: '100%' }}
+      />
+    </div>
   );
 }
 
@@ -71,7 +57,7 @@ export default function Lyric(props: Props) {
   const debouncedSongTitle = useDebouncedValue(songTitle, 1000);
 
   const { currentAudio } = props;
-  const audioName = getName(currentAudio);
+  const audioName = currentAudio ? getName(currentAudio) : '';
   const usedLyric = useLyric(currentAudio);
 
   useEffect(() => {
@@ -93,13 +79,13 @@ export default function Lyric(props: Props) {
 
   return (
     <Grid container spacing={1} sx={mStyles.mainContainer}>
-      <Grid sx={mStyles.mainGrid} size={6}>
+      <Grid sx={mStyles.mainGrid} size={4}>
         <Grid container spacing={0} sx={mStyles.subGrid}>
           <Grid sx={mStyles.lrcImgGrid} size={12}>
             <img
               id='LrcImg'
               alt=''
-              src={currentAudio.cover}
+              src={currentAudio?.cover}
               style={{
                 maxWidth: '500px',
                 boxShadow: colorTheme.lyricImgShadowStyle,
@@ -108,14 +94,13 @@ export default function Lyric(props: Props) {
           </Grid>
           <Grid sx={mStyles.lrcInputGrid} size={12} container spacing={1}>
             <Grid size={3}>
-              <TextField
-                sx={mStyles.lrcOffsetGrid}
-                type='number'
-                slotProps={{ input: mStyles.lrcOffsetInput }}
-                variant='outlined'
+              <NumberField
                 label='歌词补偿(毫秒)'
-                value={usedLyric.currentTimeOffset}
-                onChange={onLrcOffsetChange}
+                step={500}
+                style={mStyles.lrcOffsetGrid}
+                format={{ useGrouping: false }}
+                defaultValue={usedLyric.currentTimeOffset}
+                onValueChange={(v) => usedLyric.onLrcOffsetChange(Number(v))}
               />
             </Grid>
             <Grid size='grow'>
@@ -137,10 +122,10 @@ export default function Lyric(props: Props) {
           </Grid>
         </Grid>
       </Grid>
-      <Grid style={mStyles.lrcGrid} size={6}>
+      <Grid style={mStyles.lrcGrid} size={8}>
         <LrcView
           className={className}
-          lrc={usedLyric.lrc}
+          lrc={usedLyric.parsedLrc}
           lyricOffset={usedLyric.currentTimeOffset}
         />
       </Grid>

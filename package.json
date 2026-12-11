@@ -72,6 +72,7 @@
   "dependencies": {
     "@applemusic-like-lyrics/core": "^0.7.2",
     "@applemusic-like-lyrics/react": "^0.7.2",
+    "@base-ui/react": "^1.9.0",
     "@connectrpc/connect": "^2.3.2",
     "@connectrpc/connect-web": "^2.3.2",
     "@electric-sql/pglite": "0.4.6",
@@ -132,7 +133,6 @@
     "react-hotkeys-hook": "^5.4.0",
     "react-i18next": "^18.0.3",
     "react-jinke-music-player": "https://github.com/lovegaoshi/react-music-player.git#commit=72760b44dc66f46b62152636169bec898ded0c1f",
-    "react-lrc": "^3.2.2",
     "react-native-lyric": "https://github.com/lovegaoshi/react-native-lyric.git#commit=9e717f0d5555db98a0954de746a3619f7571f6dd",
     "react-swipeable": "^7.0.2",
     "react-window": "^2.5.5",

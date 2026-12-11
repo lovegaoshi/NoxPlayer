@@ -17,7 +17,7 @@ const myTransition = React.forwardRef(function Transition(
 });
 
 interface Props {
-  currentAudio: NoxMediaChrome.RJKMAudio;
+  currentAudio?: NoxMediaChrome.RJKMAudio;
   showLyric: boolean;
   closeLyric?: () => void;
 }

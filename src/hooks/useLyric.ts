@@ -1,29 +1,29 @@
 import parser from 'react-native-lyric/src/util/parser/parser';
-import { toAmllLyricLines }  from 'react-native-lyric/src/util/parser/parse2TTML';
+import { toAmllLyricLines } from 'react-native-lyric/src/util/parser/parse2TTML';
 
 import useLyric from '@APM/hooks/useLyric';
 import { LrcSource } from '@APM/enums/LyricFetch';
 
 // HACK: instead of a local lrc cache, just use a simple global var cache...?
 // TODO: make a proper cache
-let cachedLrc = ['', ''];
+const cachedLrc = new Map<
+  string,
+  { lyricDetail: NoxMedia.LyricDetail; lrc: string }>;
 
-export default (currSong: NoxMedia.Song) => {
-  const usedLyric = useLyric(currSong);
-  const fetchAndSetLyricOptions = (adhocTitle = currSong.name) =>
+export default (currSong?: NoxMedia.Song) => {
+  const usedLyric = useLyric(currSong, (t) => toAmllLyricLines(parser(t)));
+  const fetchAndSetLyricOptions = (adhocTitle = currSong?.name) =>
     usedLyric.fetchAndSetLyricOptions(adhocTitle, [
       LrcSource.QQ,
       LrcSource.BiliBili,
     ]);
 
   const getLrcFromLocal = async (song?: NoxMedia.Song) => {
-    const lrcDetail = await usedLyric.getLrcFromLocal(song);
-    if (lrcDetail === undefined) return;
-    const localLrc =
-      cachedLrc[0] === lrcDetail.lyricKey ? cachedLrc[1]! : lrcDetail.lyric;
+    const cachedData = cachedLrc.get(song?.id ?? '');
+    if (cachedData === undefined) return;
     return {
-      lrcDetail,
-      localLrc,
+      lrcDetail: cachedData.lyricDetail,
+      localLrc: cachedData.lrc,
     };
   };
 
@@ -47,7 +47,7 @@ export default (currSong: NoxMedia.Song) => {
     currentTimeOffset,
   }: NoxLyric.UpdateLyricMapping) => {
     if (resolvedLrc) {
-      const lyricDeatail: NoxMedia.LyricDetail = {
+      const lyricDetail: NoxMedia.LyricDetail = {
         songId: song.id,
         lyricKey: resolvedLrc.key,
         lyricOffset: currentTimeOffset,
@@ -56,8 +56,8 @@ export default (currSong: NoxMedia.Song) => {
         lyric: '',
         source: resolvedLrc.source,
       };
-      cachedLrc = [lyricDeatail.lyricKey, lrc];
-      usedLyric.setLyricMapping(lyricDeatail);
+      cachedLrc.set(song.id, {lyricDetail, lrc});
+      usedLyric.setLyricMapping(lyricDetail);
     }
   };
 
