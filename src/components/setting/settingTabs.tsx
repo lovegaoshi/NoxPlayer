@@ -75,6 +75,7 @@ export type SettingTabId =
 export interface SettingTab {
   id: SettingTabId;
   label: string;
+  description: string;
   icon: React.ReactNode;
   danger?: boolean;
   content: React.ReactNode;
@@ -84,12 +85,14 @@ export const settingTabs: SettingTab[] = [
   {
     id: 'sync',
     label: '同步备份',
+    description: '导出、导入或云端同步你的歌单与播放器设置',
     icon: <CloudSyncIcon />,
     content: <SyncSetting />,
   },
   {
     id: 'appearance',
     label: '外观',
+    description: '更换播放器皮肤，或导入自定义皮肤',
     icon: <PaletteIcon />,
     content: (
       <React.Fragment>
@@ -103,6 +106,7 @@ export const settingTabs: SettingTab[] = [
   {
     id: 'playback',
     label: '播放与搜索',
+    description: '搜索、解析与播放行为的偏好设置',
     icon: <PlayCircleIcon />,
     content: (
       <React.Fragment>
@@ -127,6 +131,7 @@ export const settingTabs: SettingTab[] = [
   {
     id: 'advanced',
     label: '高级',
+    description: '特殊行为选项，请留意每项的附加说明',
     icon: <TuneIcon />,
     content: (
       <React.Fragment>
@@ -145,6 +150,7 @@ export const settingTabs: SettingTab[] = [
   {
     id: 'danger',
     label: '危险区',
+    description: '不可恢复的操作，请谨慎执行',
     icon: <WarningIcon />,
     danger: true,
     content: <PlayerResetButton color='error' />,

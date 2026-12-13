@@ -1,47 +1,17 @@
 import React, { useState } from 'react';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import Paper from '@mui/material/Paper';
 
 import useApp from '@stores/useApp';
-import {
-  settingTabs,
-  useSettingTextColor,
-  type SettingTabId,
-} from './settingTabs';
-
-function SettingSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  const { colorTheme } = useApp((state) => state.playerStyle);
-  const textColor = useSettingTextColor();
-
-  return (
-    <Box sx={{ p: 2 }}>
-      <Typography
-        variant='subtitle1'
-        sx={{
-          color: colorTheme.myPlayListCaptionColor ?? textColor,
-          mb: 1,
-        }}
-      >
-        {title}
-      </Typography>
-      {children}
-    </Box>
-  );
-}
+import { useSettingsColors } from './settingsColors';
+import SettingsHeader from './SettingsHeader';
+import SettingsNav from './SettingsNav';
+import SettingsTabHeader from './SettingsTabHeader';
+import { settingTabs, type SettingTabId } from './settingTabs';
 
 export default function SettingsScreen() {
   const setShowSettings = useApp((state) => state.setShowSettings);
-  const { colorTheme } = useApp((state) => state.playerStyle);
-  const textColor = useSettingTextColor();
+  const colors = useSettingsColors();
   const [activeTab, setActiveTab] = useState<SettingTabId>('sync');
 
   const active =
@@ -54,71 +24,61 @@ export default function SettingsScreen() {
         gridRow: '1 / 3',
         maxHeight: '100%',
         overflowY: 'auto',
-        backgroundColor: colorTheme.PCBackgroundColor,
-        color: textColor,
+        backgroundColor: colors.backgroundColor,
+        color: colors.textColor,
       }}
     >
-      <Box sx={{ p: 2 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-          <IconButton onClick={() => setShowSettings(false)} aria-label='返回'>
-            <ArrowBackIcon />
-          </IconButton>
-          <Typography variant='h6' sx={{ color: textColor }}>
-            播放器设置
-          </Typography>
-        </Box>
+      <SettingsHeader
+        onBack={() => setShowSettings(false)}
+        activeLabel={active.label}
+        textColor={colors.textColor}
+        borderColor={colors.borderColor}
+        backgroundColor={colors.headerBackground}
+      />
+
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', md: 'row' },
+          alignItems: 'flex-start',
+          gap: { xs: 2, md: 3 },
+          width: '100%',
+          maxWidth: 1184,
+          mx: 'auto',
+          px: { xs: 2, md: 3 },
+          py: { xs: 2, md: 3 },
+        }}
+      >
+        <SettingsNav
+          activeTab={activeTab}
+          onSelect={(tab) => setActiveTab(tab)}
+          textColor={colors.textColor}
+          primaryColor={colors.primaryColor}
+          errorColor={colors.errorColor}
+        />
 
         <Box
-          sx={{
-            display: 'flex',
-            flexDirection: { xs: 'column', md: 'row' },
-            gap: 3,
-            alignItems: 'flex-start',
-          }}
+          component='main'
+          sx={{ flex: 1, minWidth: 0, width: '100%', maxWidth: 864 }}
         >
-          <Box
+          <SettingsTabHeader
+            tab={active}
+            textColor={colors.textColor}
+            primaryColor={colors.primaryColor}
+            errorColor={colors.errorColor}
+          />
+          <Paper
+            elevation={0}
             sx={{
-              display: 'flex',
-              flexDirection: { xs: 'row', md: 'column' },
-              flexWrap: 'wrap',
-              gap: 1,
-              flexShrink: 0,
-              width: { md: 220 },
-              position: { xs: 'static', md: 'sticky' },
-              top: { md: 8 },
+              borderRadius: 3,
+              border: `1px solid ${colors.borderColor}`,
+              backgroundColor: colors.cardBackground,
+              color: colors.textColor,
+              overflow: 'hidden',
             }}
           >
-            {settingTabs.map((tab) => {
-              const selected = tab.id === activeTab;
-              return (
-                <Button
-                  key={tab.id}
-                  startIcon={tab.icon}
-                  onClick={() => setActiveTab(tab.id)}
-                  color={tab.danger ? 'error' : undefined}
-                  sx={{
-                    justifyContent: 'flex-start',
-                    flexGrow: { xs: 1, md: 0 },
-                    color: tab.danger ? undefined : textColor,
-                    ...(selected && {
-                      backgroundColor: 'rgba(128, 128, 128, 0.25)',
-                      '&:hover': {
-                        backgroundColor: 'rgba(128, 128, 128, 0.35)',
-                      },
-                    }),
-                  }}
-                >
-                  {tab.label}
-                </Button>
-              );
-            })}
-          </Box>
-
-          <Box sx={{ flex: 1, minWidth: 0, width: '100%' }}>
-            <SettingSection title={active.label}>
-              {active.content}
-            </SettingSection>
-          </Box>
+            <Box sx={{ p: { xs: 2, md: 2.5 } }}>{active.content}</Box>
+          </Paper>
         </Box>
       </Box>
     </Box>
