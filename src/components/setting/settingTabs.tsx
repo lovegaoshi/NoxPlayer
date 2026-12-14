@@ -6,7 +6,7 @@ import CloudSyncIcon from '@mui/icons-material/CloudSync';
 import PaletteIcon from '@mui/icons-material/Palette';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TuneIcon from '@mui/icons-material/Tune';
-import WarningIcon from '@mui/icons-material/Warning';
+import BuildIcon from '@mui/icons-material/Build';
 import { useTranslation } from 'react-i18next';
 
 import useApp from '@stores/useApp';
@@ -83,27 +83,6 @@ export interface SettingTab {
 
 export const settingTabs: SettingTab[] = [
   {
-    id: 'sync',
-    label: '同步备份',
-    description: '导出、导入或云端同步你的歌单与播放器设置',
-    icon: <CloudSyncIcon />,
-    content: <SyncSetting />,
-  },
-  {
-    id: 'appearance',
-    label: '外观',
-    description: '更换播放器皮肤，或导入自定义皮肤',
-    icon: <PaletteIcon />,
-    content: (
-      <React.Fragment>
-        <SkinSetting />
-        <Box sx={{ mt: 1 }}>
-          <CustomSkinButton />
-        </Box>
-      </React.Fragment>
-    ),
-  },
-  {
     id: 'playback',
     label: '播放与搜索',
     description: '搜索、解析与播放行为的偏好设置',
@@ -122,8 +101,26 @@ export const settingTabs: SettingTab[] = [
         <BooleanSettingRow settingKey='fastBiliSearch' />
         <BooleanSettingRow settingKey='r128gain' />
         <BooleanSettingRow settingKey='noBiliR128Gain' />
+      </React.Fragment>
+    ),
+  },
+  {
+    id: 'sync',
+    label: '同步备份',
+    description: '导出、导入或云端同步你的歌单与播放器设置',
+    icon: <CloudSyncIcon />,
+    content: <SyncSetting />,
+  },
+  {
+    id: 'appearance',
+    label: '外观',
+    description: '更换播放器皮肤，或导入自定义皮肤',
+    icon: <PaletteIcon />,
+    content: (
+      <React.Fragment>
+        <SkinSetting />
         <Box sx={{ mt: 1 }}>
-          <TimerButton AddFavIcon={undefined} btnType='regular' />
+          <CustomSkinButton />
         </Box>
       </React.Fragment>
     ),
@@ -149,10 +146,16 @@ export const settingTabs: SettingTab[] = [
   },
   {
     id: 'danger',
-    label: '危险区',
-    description: '不可恢复的操作，请谨慎执行',
-    icon: <WarningIcon />,
-    danger: true,
-    content: <PlayerResetButton color='error' />,
+    label: '工具箱',
+    description: '有趣的小玩意儿',
+    icon: <BuildIcon />,
+    content: (
+      <React.Fragment>
+        <Box sx={{ mt: 1 }}>
+          <TimerButton AddFavIcon={undefined} btnType='regular' />
+        </Box>
+        <PlayerResetButton color='error' />
+      </React.Fragment>
+    ),
   },
 ];

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
+import { useHotkeys } from 'react-hotkeys-hook';
 
 import useApp from '@stores/useApp';
 import { useSettingsColors } from './settingsColors';
@@ -16,6 +17,8 @@ export default function SettingsScreen() {
 
   const active =
     settingTabs.find((tab) => tab.id === activeTab) ?? settingTabs[0];
+
+  useHotkeys('esc', () => setShowSettings(false));
 
   return (
     <Box

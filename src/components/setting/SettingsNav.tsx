@@ -64,7 +64,7 @@ export default function SettingsNav({
                   : 'transparent',
                 boxShadow: {
                   md: selected
-                    ? `inset 3px 0 0 ${tab.danger ? errorColor : primaryColor}`
+                    ? `0 0 0 0 ${tab.danger ? errorColor : primaryColor}`
                     : 'none',
                 },
                 '&:hover': {
