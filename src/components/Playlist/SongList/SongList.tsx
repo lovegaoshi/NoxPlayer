@@ -106,7 +106,6 @@ export default function Fav({ playlist, playlistPaginated }: Props) {
                   // @ts-ignore
                   align={column.align}
                   sx={{
-                    width: column.minWidth,
                     padding: column.padding,
                   }}
                   style={{
@@ -215,7 +214,6 @@ const columns = [
   {
     id: 'operation',
     label: '操作',
-    minWidth: '20%',
     align: 'right',
   },
 ];
